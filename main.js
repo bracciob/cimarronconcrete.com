@@ -121,7 +121,7 @@
     const el = $("#loader");
     let seen = false;
     try { seen = sessionStorage.getItem("cc_loaded") === "1"; } catch (_) {}
-    const active = !!el && (isHome || !seen);
+    const active = !!el && (isHome || (!seen && !isMobile));  // phones: inside pages open straight away
     if (!active) { el && el.classList.add("is-skipped"); document.body.classList.remove("is-loading"); return { active: false, set() {}, done: () => Promise.resolve() }; }
     document.body.classList.add("is-loading");
     const arc = $("#loaderArc"), pct = $("#loaderPct"), ticks = $("#loaderTicks");
@@ -133,7 +133,7 @@
     const lines = $$("line", ticks);
     let target = 0, shown = 0, raf = 0, resolveDone = null;
     const paint = () => {
-      shown += (target - shown) * 0.12 + (target > shown ? 0.15 : 0);
+      shown += (target - shown) * (isMobile ? 0.4 : 0.12) + (target > shown ? (isMobile ? 2 : 0.15) : 0);
       if (shown > target) shown = target;
       const v = Math.min(100, shown);
       arc.style.strokeDashoffset = String(100 - v);
@@ -154,6 +154,8 @@
           try { sessionStorage.setItem("cc_loaded", "1"); } catch (_) {}
           const finish = () => { el.classList.add("is-skipped"); document.body.classList.remove("is-loading"); res(); };
           if (!hasGsap || reduced) return finish();
+          // Phones: a short fade, so the page is usable right away.
+          if (isMobile) return gsap.to(el, { opacity: 0, duration: 0.35, ease: "power2.out", onComplete: finish });
           gsap.timeline({ onComplete: finish })
             .to(".loader__ring svg", { scale: 1.08, duration: 0.25, ease: "power2.out" })
             .to([".loader__pct", ".loader__label"], { opacity: 0, y: 10, duration: 0.3 }, "<")
@@ -272,6 +274,35 @@
       }
       ctx.globalAlpha = 1;
     }
+    // Repaint only when the picture that just arrived is one we would show right now.
+    const arrived = (idx) => {
+      const want = Math.round(current * (frames.length - 1));
+      if (mode !== "frames" || Math.abs(idx - want) <= 8) lastKey = -1;
+    };
+    // Phones open on the first frame. The rest of the film follows in passes (every 8th frame,
+    // then every 4th, 2nd, all), a few at a time, so the page itself is never kept waiting.
+    function loadPhone(srcs, onProgress) {
+      frames.length = srcs.length;
+      const get = (idx) => new Promise((res) => {
+        const img = new Image();
+        img.decoding = "async";
+        img.onload = img.onerror = () => { arrived(idx); res(); };
+        img.src = srcs[idx];
+        frames[idx] = img;
+      });
+      const rest = () => {
+        const save = navigator.connection && (navigator.connection.saveData || /2g|3g/.test(navigator.connection.effectiveType || ""));
+        const rank = (i) => (i % 8 === 0 ? 0 : i % 4 === 0 ? 1 : i % 2 === 0 ? 2 : 3);
+        const queue = srcs.map((_, i) => i).slice(1).filter((i) => !save || rank(i) < 3).sort((a, b) => rank(a) - rank(b) || a - b);
+        const next = () => { const i = queue.shift(); if (i !== undefined) get(i).then(next); };
+        for (let k = 0; k < 6; k++) next();
+      };
+      return get(0).then(() => {
+        onProgress(1);
+        if (document.readyState === "complete") setTimeout(rest, 300);
+        else addEventListener("load", () => setTimeout(rest, 300), { once: true });
+      });
+    }
     function load(srcs, onProgress) {
       let done = 0;
       const need = mode === "frames" ? Math.ceil(srcs.length * 0.25) : srcs.length;
@@ -285,7 +316,7 @@
           img.onload = img.onerror = () => {
             done++;
             onProgress(Math.min(1, done / need));
-            lastKey = -1;
+            arrived(idx);
             if (!ok && done >= need) { ok = true; resolve(); }
           };
           img.src = srcs[idx];
@@ -301,8 +332,9 @@
       if (lenis) lenis.stop();
       const srcs = await sources();
       const timeout = new Promise((r) => setTimeout(r, 9000));
-      await Promise.race([load(srcs, progress), timeout]);
-      if (document.fonts?.ready) await Promise.race([document.fonts.ready, timeout]);
+      const quick = isMobile && mode === "frames";
+      await Promise.race([(quick ? loadPhone : load)(srcs, progress), timeout]);
+      if (!quick && document.fonts?.ready) await Promise.race([document.fonts.ready, timeout]);
       draw(0);
       await Loader.done();
       start();
@@ -772,7 +804,12 @@
       }
       addEventListener("resize", () => map.resize());
     };
-    start();
+    if (!isMobile) return start();
+    // Phones: the map is heavy, so it wakes up once the visitor scrolls toward it.
+    const wake = new IntersectionObserver((es) => { if (es.some((en) => en.isIntersecting)) { wake.disconnect(); start(); } }, { rootMargin: "120px 0px" });
+    const watch = () => { removeEventListener("scroll", watch); wake.observe(el); };
+    addEventListener("scroll", watch, { passive: true });
+    setTimeout(watch, 6000);
   }
 
   /* ---------- Quote form ---------- */
@@ -877,7 +914,10 @@
   reviewTab();
   reviews();
   gallery();
-  videos();
+  // Phones: the page and its photo come first, the background video follows.
+  if (!isMobile) videos();
+  else if (document.readyState === "complete") setTimeout(videos, 600);
+  else addEventListener("load", () => setTimeout(videos, 600), { once: true });
   areaMap();
   quoteForm();
   applyForm();

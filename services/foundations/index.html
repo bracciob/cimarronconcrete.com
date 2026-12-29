@@ -30,8 +30,11 @@
 <meta name="theme-color" content="#0D0D0C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,600..800&family=Inter+Tight:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=12">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,600..800&family=Inter+Tight:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,600..800&family=Inter+Tight:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,600..800&family=Inter+Tight:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="preload" as="image" fetchpriority="high" href="/assets/m/tall-foundations.webp" media="(max-width: 768px) and (orientation: portrait)">
+<link rel="stylesheet" href="/styles.css?v=13">
 
 <script type="application/ld+json">
 {
@@ -44,6 +47,7 @@
   "image": "https://cimarronconcrete.com/assets/img/og.jpg",
   "telephone": "+1-970-388-2222",
   "email": "info@cimarronconcrete.com",
+  "address": {"@type": "PostalAddress", "streetAddress": "1001-A East Harmony Road, Suite 233", "addressLocality": "Fort Collins", "addressRegion": "CO", "postalCode": "80525", "addressCountry": "US"},
   "founder": {"@type": "Person", "name": "Marco", "jobTitle": "Owner & Founder"},
   "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "08:00", "closes": "17:00"}],
   "areaServed": ["Northern Colorado","Denver Metro Area","Boulder, CO","Brighton, CO","Broomfield, CO","Fort Collins, CO","Greeley, CO","Severance, CO","Windsor, CO","Cheyenne, WY"]
@@ -120,7 +124,7 @@
 
 <main id="main">
 <section class="phero" data-hero="foundations">
-  <div class="phero__media"><img class="phero__poster" src="/assets/heroes/foundations.webp" alt="" width="1920" height="1080"></div>
+  <div class="phero__media"><picture><source media="(max-width: 768px) and (orientation: portrait)" srcset="/assets/m/tall-foundations.webp"><img fetchpriority="high" class="phero__poster" src="/assets/heroes/foundations.webp" alt="" width="1920" height="1080"></picture></div>
   <div class="phero__shade"></div>
   <div class="wrap phero__content">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/services/">Services</a><span>/</span><span aria-current="page">Foundations</span></nav>
@@ -159,7 +163,7 @@
     <div class="section-head"><p class="eyebrow">What we build</p><h2 class="h2">Foundations, <span class="accent">in detail.</span></h2></div>
     <div class="story__grid">
       <ol class="story__steps"><li class="story__step" data-step="0"><span class="story__num">01</span><h3>Foundation walls</h3><p>Formed and braced walls with rebar placed to plan, poured in one continuous placement for homes, additions and commercial structures.</p></li><li class="story__step" data-step="1"><span class="story__num">02</span><h3>Monolithic slabs</h3><p>Slab and footing placed together in a single pour, an efficient foundation that is strong, level and ready for framing.</p></li><li class="story__step" data-step="2"><span class="story__num">03</span><h3>Residential &amp; commercial</h3><p>The same discipline on a single home pad or a large commercial footprint, from footings to the final finish.</p></li></ol>
-      <div class="story__media"><div class="story__frame"><img class="story__img is-on" data-step="0" src="/assets/gallery/foundations-img-6020.webp" alt="Foundation walls by Cimarron Concrete" loading="lazy"><img class="story__img" data-step="1" src="/assets/gallery/foundations-img-5608.webp" alt="Monolithic slabs by Cimarron Concrete" loading="lazy"><img class="story__img" data-step="2" src="/assets/gallery/foundations-img-5065.webp" alt="Residential &amp; commercial by Cimarron Concrete" loading="lazy"><div class="story__count"><b data-story-count>01</b> / 03</div></div></div>
+      <div class="story__media"><div class="story__frame"><img class="story__img is-on" data-step="0" src="/assets/gallery/foundations-img-6020.webp" srcset="/assets/m/gallery-foundations-img-6020.webp 900w, /assets/gallery/foundations-img-6020.webp 1600w" sizes="(max-width: 768px) 300px, 1600px" alt="Foundation walls by Cimarron Concrete" loading="lazy"><img class="story__img" data-step="1" src="/assets/gallery/foundations-img-5608.webp" srcset="/assets/m/gallery-foundations-img-5608.webp 900w, /assets/gallery/foundations-img-5608.webp 1600w" sizes="(max-width: 768px) 300px, 1600px" alt="Monolithic slabs by Cimarron Concrete" loading="lazy"><img class="story__img" data-step="2" src="/assets/gallery/foundations-img-5065.webp" srcset="/assets/m/gallery-foundations-img-5065.webp 900w, /assets/gallery/foundations-img-5065.webp 1600w" sizes="(max-width: 768px) 300px, 1600px" alt="Residential &amp; commercial by Cimarron Concrete" loading="lazy"><div class="story__count"><b data-story-count>01</b> / 03</div></div></div>
     </div>
   </div>
 </section>
@@ -195,7 +199,7 @@
 </main>
 
 <section class="cta-band">
-  <div class="cta-band__media"><img src="/assets/heroes/quote.webp" alt="" width="1920" height="1080" loading="lazy"></div>
+  <div class="cta-band__media"><img src="/assets/heroes/quote.webp" srcset="/assets/m/heroes-quote.webp 900w, /assets/heroes/quote.webp 1600w" sizes="(max-width: 768px) 300px, 1600px" alt="" width="1920" height="1080" loading="lazy"></div>
   <div class="cta-band__content">
     <div class="wrap cta-band__inner">
       <div>
@@ -234,9 +238,10 @@
       <a href="/careers/">Careers: Apply Now</a>
     </div>
     <div>
-      <p class="footer__h">Contact</p>
+      <p class="footer__h">Questions? Contact us</p>
       <a href="tel:+19703882222">(970) 388-2222</a>
       <a href="mailto:info@cimarronconcrete.com">info@cimarronconcrete.com</a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=1001+E+Harmony+Rd+Suite+233+Fort+Collins+CO+80525" target="_blank" rel="noopener">1001-A East Harmony Road, Suite 233<br>Fort Collins, CO 80525</a>
       <span>Monday to Friday<br>8:00 AM to 5:00 PM</span>
     </div>
   </div>
@@ -261,6 +266,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="/main.js?v=11"></script>
+<script src="/main.js?v=12"></script>
 </body>
 </html>

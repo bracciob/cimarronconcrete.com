@@ -604,7 +604,7 @@ h1, h2, h3 { font-family: var(--f-display); color: var(--white); margin: 0; font
    Cinematic layer (2026-10): architectural type, crisp geometry, motion
    ===================================================================== */
 :root {
-  --f-head: "Archivo", "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --f-head: "Archivo", "Archivo Standin", "Archivo Standin 2", "Inter Tight", "Helvetica Neue", Arial, sans-serif;
   --radius: 2px;
   --ease-out: cubic-bezier(.16, 1, .3, 1);
 }
@@ -912,3 +912,7 @@ p { max-width: 68ch; }
 .review-go__more { margin-top: 18px; font-size: 13px; color: var(--steel); text-decoration: underline; text-underline-offset: 3px; }
 .review-go__more:hover { color: var(--white); }
 .page-review .rv-tab, .page-review .cta-band { display: none; }
+
+/* While Archivo downloads, a stand-in with about the same width, so the page does not jump */
+@font-face { font-family: "Archivo Standin"; src: local("Arial Narrow Bold"), local("ArialNarrow-Bold"), local("Roboto Condensed Bold"), local("HelveticaNeue-CondensedBold"); font-weight: 600 800; size-adjust: 82%; ascent-override: 107%; descent-override: 26%; }
+@font-face { font-family: "Archivo Standin 2"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto"); font-weight: 600 800; size-adjust: 68%; ascent-override: 129%; descent-override: 31%; }

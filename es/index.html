@@ -30,9 +30,11 @@
 <meta name="theme-color" content="#0D0D0C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,600..800&family=Inter+Tight:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=12">
-<link rel="preload" as="fetch" href="/assets/seq/manifest.json" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,600..800&family=Inter+Tight:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,600..800&family=Inter+Tight:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,600..800&family=Inter+Tight:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="/styles.css?v=13">
+<link rel="preload" as="fetch" href="/assets/seq/manifest.json" crossorigin><link rel="preload" as="image" href="/assets/seq/f/m0001.webp" media="(max-width: 768px) and (orientation: portrait)">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -44,6 +46,7 @@
   "image": "https://cimarronconcrete.com/assets/img/og.jpg",
   "telephone": "+1-970-388-2222",
   "email": "info@cimarronconcrete.com",
+  "address": {"@type": "PostalAddress", "streetAddress": "1001-A East Harmony Road, Suite 233", "addressLocality": "Fort Collins", "addressRegion": "CO", "postalCode": "80525", "addressCountry": "US"},
   "founder": {"@type": "Person", "name": "Marco", "jobTitle": "Owner & Founder"},
   "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "08:00", "closes": "17:00"}],
   "areaServed": ["Northern Colorado","Denver Metro Area","Boulder, CO","Brighton, CO","Broomfield, CO","Fort Collins, CO","Greeley, CO","Severance, CO","Windsor, CO","Cheyenne, WY"]
@@ -187,19 +190,19 @@
     </div>
     <div class="cards">
       <a class="card" href="/es/services/foundations/">
-        <div class="card__media"><img src="/assets/heroes/card-foundations-real.webp" alt="Muros de cimentación colados por Cimarron Concrete" loading="lazy" width="1600" height="1200"></div>
+        <div class="card__media"><img src="/assets/heroes/card-foundations-real.webp" srcset="/assets/m/heroes-card-foundations-real.webp 900w, /assets/heroes/card-foundations-real.webp 1600w" sizes="(max-width: 768px) 300px, 1600px" alt="Muros de cimentación colados por Cimarron Concrete" loading="lazy" width="1600" height="1200"></div>
         <div class="card__body"><span class="card__num">01</span><h3>Cimientos</h3><p>Muros de cimentación, losas monolíticas y plataformas construidas para una estabilidad duradera.</p><span class="link-arrow">Más información</span></div>
       </a>
       <a class="card" href="/es/services/residential-flatwork/" data-video-card="residential">
-        <div class="card__media"><img src="/assets/heroes/card-residential.webp" alt="" loading="lazy" width="1600" height="1000"></div>
+        <div class="card__media"><img src="/assets/heroes/card-residential.webp" srcset="/assets/m/heroes-card-residential.webp 900w, /assets/heroes/card-residential.webp 1600w" sizes="(max-width: 768px) 300px, 1600px" alt="" loading="lazy" width="1600" height="1000"></div>
         <div class="card__body"><span class="card__num">02</span><h3>Concreto Residencial</h3><p>Entradas de autos, patios, banquetas, muros de contención y escaleras a la medida.</p><span class="link-arrow">Más información</span></div>
       </a>
       <a class="card" href="/es/services/commercial-flatwork/">
-        <div class="card__media"><img style="object-position: 50% 22%" src="/assets/heroes/card-commercial-real.webp" alt="Losa comercial colada por Cimarron Concrete" loading="lazy" width="1200" height="1600"></div>
+        <div class="card__media"><img style="object-position: 50% 22%" src="/assets/heroes/card-commercial-real.webp" srcset="/assets/m/heroes-card-commercial-real.webp 900w, /assets/heroes/card-commercial-real.webp 1600w" sizes="(max-width: 768px) 300px, 1600px" alt="Losa comercial colada por Cimarron Concrete" loading="lazy" width="1200" height="1600"></div>
         <div class="card__body"><span class="card__num">03</span><h3>Concreto Comercial</h3><p>Losas, obra exterior, bases de postes de luz, vía pública, canales de desagüe y escaleras.</p><span class="link-arrow">Más información</span></div>
       </a>
       <a class="card" href="/es/services/decorative-concrete/" data-video-card="decorative">
-        <div class="card__media"><img src="/assets/heroes/card-decorative.webp" alt="" loading="lazy" width="1600" height="1000"></div>
+        <div class="card__media"><img src="/assets/heroes/card-decorative.webp" srcset="/assets/m/heroes-card-decorative.webp 900w, /assets/heroes/card-decorative.webp 1600w" sizes="(max-width: 768px) 300px, 1600px" alt="" loading="lazy" width="1600" height="1000"></div>
         <div class="card__body"><span class="card__num">04</span><h3>Concreto Decorativo</h3><p>Concreto estampado, texturas con acabado de arena y opciones personalizadas.</p><span class="link-arrow">Más información</span></div>
       </a>
     </div>
@@ -266,7 +269,7 @@
 </main>
 
 <section class="cta-band">
-  <div class="cta-band__media"><img src="/assets/heroes/quote.webp" alt="" width="1920" height="1080" loading="lazy"></div>
+  <div class="cta-band__media"><img src="/assets/heroes/quote.webp" srcset="/assets/m/heroes-quote.webp 900w, /assets/heroes/quote.webp 1600w" sizes="(max-width: 768px) 300px, 1600px" alt="" width="1920" height="1080" loading="lazy"></div>
   <div class="cta-band__content">
     <div class="wrap cta-band__inner">
       <div>
@@ -305,9 +308,10 @@
       <a href="/es/careers/">Empleos: Aplique Ahora</a>
     </div>
     <div>
-      <p class="footer__h">Contacto</p>
+      <p class="footer__h">¿Preguntas? Contáctenos</p>
       <a href="tel:+19703882222">(970) 388-2222</a>
       <a href="mailto:info@cimarronconcrete.com">info@cimarronconcrete.com</a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=1001+E+Harmony+Rd+Suite+233+Fort+Collins+CO+80525" target="_blank" rel="noopener">1001-A East Harmony Road, Suite 233<br>Fort Collins, CO 80525</a>
       <span>Lunes a viernes<br>8:00 AM a 5:00 PM</span>
     </div>
   </div>
@@ -332,6 +336,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="/main.js?v=11"></script>
+<script src="/main.js?v=12"></script>
 </body>
 </html>
