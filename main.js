@@ -840,7 +840,7 @@
         status.classList.add("is-ok");
       } catch (_) {
         const body = `Name: ${data.name}\nEmail: ${data.email}\nPhone: ${data.phone}\nService: ${data.service || "-"}\nMeasurements: ${data.dimensions || "-"}\n\n${data.notes || ""}`;
-        const mail = `mailto:info@cimarronconcrete.com?subject=${encodeURIComponent("Quote request: " + (data.service || "Concrete project"))}&body=${encodeURIComponent(body)}`;
+        const mail = `mailto:cimarronconcrete@gmail.com?subject=${encodeURIComponent("Quote request: " + (data.service || "Concrete project"))}&body=${encodeURIComponent(body)}`;
         status.innerHTML = LANG_ES ? `No pudimos enviarlo automáticamente. Por favor <a href="${mail}">envíelo por correo</a> o llame al (970) 388-2222.` : `We couldn't send that automatically. Please <a href="${mail}">email it to us</a> or call (970) 388-2222.`;
         status.classList.add("is-err");
       } finally {
@@ -887,7 +887,7 @@
         status.textContent = T("Thanks! Your application is in. We'll reach out if it's a fit.");
         status.classList.add("is-ok");
       } catch (_) {
-        status.innerHTML = LANG_ES ? `No pudimos enviarlo. Llame al <a href="tel:+19703882222">(970) 388-2222</a> o escriba a <a href="mailto:info@cimarronconcrete.com">info@cimarronconcrete.com</a>.` : `We couldn't send that. Please call <a href="tel:+19703882222">(970) 388-2222</a> or email <a href="mailto:info@cimarronconcrete.com">info@cimarronconcrete.com</a>.`;
+        status.innerHTML = LANG_ES ? `No pudimos enviarlo. Llame al <a href="tel:+19703882222">(970) 388-2222</a> o escriba a <a href="mailto:cimarronconcrete@gmail.com">cimarronconcrete@gmail.com</a>.` : `We couldn't send that. Please call <a href="tel:+19703882222">(970) 388-2222</a> or email <a href="mailto:cimarronconcrete@gmail.com">cimarronconcrete@gmail.com</a>.`;
         status.classList.add("is-err");
       } finally {
         submit.disabled = false;
